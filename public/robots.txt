@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jawadiftikhar-dev.github.io/velora-saas-dashboard/sitemap.xml

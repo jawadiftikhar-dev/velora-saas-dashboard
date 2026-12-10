@@ -1,0 +1,18 @@
+{
+  "name": "Velora · Free SaaS Dashboard Template",
+  "short_name": "Velora",
+  "description": "Free, open-source SaaS dashboard template built with React, TypeScript and Tailwind CSS.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090d",
+  "theme_color": "#5b4bd8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

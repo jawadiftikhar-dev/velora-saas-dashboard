@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found · Velora</title>
+    <script>
+      (function () {
+        var location = window.location;
+        var segments = location.pathname.split('/').filter(Boolean);
+        var base = segments.length ? '/' + segments[0] + '/' : '/';
+        var rest = '/' + segments.slice(1).join('/');
+        var query = location.search ? '&' + location.search.slice(1).replace(/&/g, '~and~') : '';
+        location.replace(
+          location.protocol +
+            '//' +
+            location.host +
+            base +
+            '?/' +
+            rest.replace(/&/g, '~and~').replace(/\?/g, '~question~') +
+            query +
+            location.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

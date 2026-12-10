@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Velora is a free, open-source SaaS dashboard template built with React, TypeScript and Tailwind CSS. Explore 20+ pages with analytics, billing, CRM, tasks, settings, dark mode and more."
+    />
+    <meta
+      name="keywords"
+      content="free saas dashboard, saas dashboard template, react admin dashboard, free dashboard template, tailwind dashboard, typescript dashboard, open source dashboard, react dashboard download, saas website template, analytics dashboard"
+    />
+    <meta name="author" content="Jawad Iftikhar" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jawadiftikhar-dev.github.io/velora-saas-dashboard/" />
+    <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090d" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Velora" />
+    <meta property="og:title" content="Velora · Free SaaS Dashboard Template for React & Tailwind" />
+    <meta
+      property="og:description"
+      content="A free, open-source SaaS dashboard template: 20+ pages, analytics, billing, CRM, tasks, dark mode and a full design system. Built with React, TypeScript and Tailwind CSS."
+    />
+    <meta property="og:url" content="https://jawadiftikhar-dev.github.io/velora-saas-dashboard/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Velora · Free SaaS Dashboard Template" />
+    <meta
+      name="twitter:description"
+      content="Free React + TypeScript + Tailwind SaaS dashboard template with 20+ fully designed pages. Download the source or explore the live demo."
+    />
+    <link rel="icon" type="image/svg+xml" href="/velora-saas-dashboard/favicon.svg" />
+    <link rel="manifest" href="/velora-saas-dashboard/site.webmanifest" />
+    <title>Velora · Free SaaS Dashboard Template (React + Tailwind)</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Velora SaaS Dashboard",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://jawadiftikhar-dev.github.io/velora-saas-dashboard/",
+        "description": "A free, open-source SaaS dashboard template built with React, TypeScript, Tailwind CSS, Recharts and Lucide.",
+        "author": { "@type": "Person", "name": "Jawad Iftikhar", "url": "https://www.jawadiftikhar.com" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('velora-theme');
+          if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) {
+              return part.replace(/~and~/g, '&').replace(/~question~/g, '?');
+            })
+            .join('?');
+          window.history.replaceState(null, '', location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/velora-saas-dashboard/assets/index-BjooRN7-.js"></script>
+    <link rel="stylesheet" crossorigin href="/velora-saas-dashboard/assets/index-CgwB8evQ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Velora requires JavaScript enabled to run this dashboard.</noscript>
+  </body>
+</html>
