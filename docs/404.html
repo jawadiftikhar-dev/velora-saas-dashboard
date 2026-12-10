@@ -9,7 +9,7 @@
         var location = window.location;
         var segments = location.pathname.split('/').filter(Boolean);
         var base = segments.length ? '/' + segments[0] + '/' : '/';
-        var rest = '/' + segments.slice(1).join('/');
+        var rest = segments.slice(1).join('/');
         var query = location.search ? '&' + location.search.slice(1).replace(/&/g, '~and~') : '';
         location.replace(
           location.protocol +

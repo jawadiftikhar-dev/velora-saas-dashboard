@@ -66,7 +66,9 @@
               return part.replace(/~and~/g, '&').replace(/~question~/g, '?');
             })
             .join('?');
-          window.history.replaceState(null, '', location.pathname.slice(0, -1) + decoded + location.hash);
+          decoded = decoded.replace(/^\/+/, '');
+          var basePath = location.pathname.replace(/\/$/, '');
+          window.history.replaceState(null, '', basePath + '/' + decoded + location.hash);
         }
       })(window.location);
     </script>
