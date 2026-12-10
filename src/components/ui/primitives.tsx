@@ -28,8 +28,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'bg-brand text-brand-fg shadow-sm hover:opacity-90 active:opacity-95',
-  secondary: 'border border-line bg-surface text-fg shadow-sm hover:bg-fg/[0.03] active:bg-fg/[0.05]',
+  primary: 'bg-brand text-brand-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.08)] hover:opacity-90 active:opacity-95',
+  secondary: 'border border-line bg-surface text-fg shadow-sm hover:border-fg/20 hover:bg-fg/[0.03] active:bg-fg/[0.05]',
   ghost: 'text-muted hover:bg-fg/[0.05] hover:text-fg',
   outline: 'border border-line bg-transparent text-fg hover:bg-fg/[0.04]',
   danger: 'bg-negative text-white shadow-sm hover:opacity-90',
@@ -53,7 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50',
         buttonVariants[variant],
         buttonSizes[size],
         className,
@@ -171,7 +171,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       ref={ref}
       aria-invalid={invalid || undefined}
       className={cn(
-        'h-9 w-full rounded-lg border border-line bg-surface px-3 text-[13px] text-fg shadow-sm outline-none transition placeholder:text-faint focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50',
+        'h-9 w-full rounded-lg border border-line bg-surface px-3 text-[13px] text-fg shadow-sm outline-none transition placeholder:text-faint hover:border-fg/20 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50',
         invalid && 'border-negative focus:border-negative focus:ring-negative/20',
         className,
       )}
@@ -186,7 +186,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
       <textarea
         ref={ref}
         className={cn(
-          'w-full rounded-lg border border-line bg-surface px-3 py-2 text-[13px] leading-relaxed text-fg shadow-sm outline-none transition placeholder:text-faint focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50',
+          'w-full rounded-lg border border-line bg-surface px-3 py-2 text-[13px] leading-relaxed text-fg shadow-sm outline-none transition placeholder:text-faint hover:border-fg/20 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
         {...props}

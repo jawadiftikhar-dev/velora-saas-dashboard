@@ -164,7 +164,7 @@ export function ProjectModal({ open, onClose, project }: { open: boolean; onClos
           <Input type="date" value={form.dueDate} invalid={!!errors.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} />
         </Field>
         <Field label="Budget (USD)">
-          <Input type="number" min={0} value={form.budget} onChange={(event) => setForm({ ...form, budget: event.target.value })} />
+          <Input type="number" min={0} value={form.budget} onChange={(event) => setForm({ ...form, budget: event.target.value })} placeholder="0" />
         </Field>
         <Field label="Owner">
           <Select value={form.ownerId} onChange={(event) => setForm({ ...form, ownerId: event.target.value })}>
@@ -488,7 +488,7 @@ export function CustomerModal({ open, onClose, customer }: { open: boolean; onCl
           </Select>
         </Field>
         <Field label="Monthly revenue (USD)">
-          <Input type="number" min={0} value={form.mrr} onChange={(event) => setForm({ ...form, mrr: event.target.value })} />
+          <Input type="number" min={0} value={form.mrr} onChange={(event) => setForm({ ...form, mrr: event.target.value })} placeholder="99" />
         </Field>
         <Field label="Phone">
           <Input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="+1 (555) 000-0000" />
@@ -603,7 +603,7 @@ export function ProductModal({ open, onClose, product }: { open: boolean; onClos
           </Select>
         </Field>
         <Field label="Price (USD)" error={errors.price}>
-          <Input type="number" min={0} value={form.price} invalid={!!errors.price} onChange={(event) => setForm({ ...form, price: event.target.value })} />
+          <Input type="number" min={0} value={form.price} invalid={!!errors.price} onChange={(event) => setForm({ ...form, price: event.target.value })} placeholder="49" />
         </Field>
         <Field label="Status">
           <Select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value })}>

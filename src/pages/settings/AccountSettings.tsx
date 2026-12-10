@@ -77,27 +77,27 @@ export function AccountSettings() {
         <div className="px-4">
           <LedgerRow title="Full name" description="Shown on your profile, mentions and email notifications.">
             <div className="w-full space-y-1 sm:w-[260px]">
-              <Input aria-label="Full name" value={form.name} invalid={!!errors.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
+              <Input aria-label="Full name" value={form.name} invalid={!!errors.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Sarah Chen" />
               {errors.name && <p className="text-[10px] font-medium text-negative">{errors.name}</p>}
             </div>
           </LedgerRow>
           <LedgerRow title="Email address" description="Used for sign-in and all account notifications.">
             <div className="w-full space-y-1 sm:w-[260px]">
-              <Input aria-label="Email address" type="email" value={form.email} invalid={!!errors.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
+              <Input aria-label="Email address" type="email" value={form.email} invalid={!!errors.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@company.com" />
               {errors.email && <p className="text-[10px] font-medium text-negative">{errors.email}</p>}
             </div>
           </LedgerRow>
           <LedgerRow title="Job title">
-            <Input aria-label="Job title" className="w-full sm:w-[260px]" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })} />
+            <Input aria-label="Job title" className="w-full sm:w-[260px]" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })} placeholder="Head of Product" />
           </LedgerRow>
           <LedgerRow title="Phone">
-            <Input aria-label="Phone" className="w-full sm:w-[260px]" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} />
+            <Input aria-label="Phone" className="w-full sm:w-[260px]" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="+1 (415) 555-0134" />
           </LedgerRow>
           <LedgerRow title="Location">
-            <Input aria-label="Location" className="w-full sm:w-[260px]" value={form.location} onChange={(event) => setForm({ ...form, location: event.target.value })} />
+            <Input aria-label="Location" className="w-full sm:w-[260px]" value={form.location} onChange={(event) => setForm({ ...form, location: event.target.value })} placeholder="San Francisco, CA" />
           </LedgerRow>
           <LedgerRow title="Bio" description={`${form.bio.length}/240 characters Â· shown on your profile.`}>
-            <Textarea aria-label="Bio" rows={3} maxLength={240} className="w-full sm:w-[260px]" value={form.bio} onChange={(event) => setForm({ ...form, bio: event.target.value })} />
+            <Textarea aria-label="Bio" rows={3} maxLength={240} className="w-full sm:w-[260px]" value={form.bio} onChange={(event) => setForm({ ...form, bio: event.target.value })} placeholder="A short intro for your profile…" />
           </LedgerRow>
           <LedgerRow title="Timezone">
             <Select aria-label="Timezone" wrapperClassName="w-full sm:w-[260px]" value={form.timezone} onChange={(event) => setForm({ ...form, timezone: event.target.value })}>

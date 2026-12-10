@@ -379,7 +379,7 @@ export default function Billing() {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Cardholder name" error={paymentErrors.name} className="sm:col-span-2">
-            <Input value={paymentForm.name} invalid={!!paymentErrors.name} onChange={(event) => setPaymentForm({ ...paymentForm, name: event.target.value })} />
+            <Input value={paymentForm.name} invalid={!!paymentErrors.name} onChange={(event) => setPaymentForm({ ...paymentForm, name: event.target.value })} placeholder="Sarah Chen" />
           </Field>
           <Field label="Card brand">
             <Select value={paymentForm.brand} onChange={(event) => setPaymentForm({ ...paymentForm, brand: event.target.value })}>
@@ -390,7 +390,7 @@ export default function Billing() {
             </Select>
           </Field>
           <Field label="Last 4 digits" error={paymentErrors.last4}>
-            <Input inputMode="numeric" maxLength={4} value={paymentForm.last4} invalid={!!paymentErrors.last4} onChange={(event) => setPaymentForm({ ...paymentForm, last4: event.target.value.replace(/\D/g, '') })} />
+            <Input inputMode="numeric" maxLength={4} value={paymentForm.last4} invalid={!!paymentErrors.last4} onChange={(event) => setPaymentForm({ ...paymentForm, last4: event.target.value.replace(/\D/g, '') })} placeholder="4242" />
           </Field>
           <Field label="Expiry" error={paymentErrors.expiry} hint="MM/YY">
             <Input placeholder="08/28" maxLength={5} value={paymentForm.expiry} invalid={!!paymentErrors.expiry} onChange={(event) => setPaymentForm({ ...paymentForm, expiry: event.target.value })} />
@@ -443,7 +443,7 @@ export default function Billing() {
             </Select>
           </Field>
           <Field label="Amount (USD)" error={invoiceErrors.amount}>
-            <Input type="number" min={0} value={invoiceForm.amount} invalid={!!invoiceErrors.amount} onChange={(event) => setInvoiceForm({ ...invoiceForm, amount: event.target.value })} />
+            <Input type="number" min={0} value={invoiceForm.amount} invalid={!!invoiceErrors.amount} onChange={(event) => setInvoiceForm({ ...invoiceForm, amount: event.target.value })} placeholder="149" />
           </Field>
           <Field label="Status">
             <Select value={invoiceForm.status} onChange={(event) => setInvoiceForm({ ...invoiceForm, status: event.target.value })}>
@@ -453,7 +453,7 @@ export default function Billing() {
             </Select>
           </Field>
           <Field label="Description" error={invoiceErrors.description} className="sm:col-span-2">
-            <Input value={invoiceForm.description} invalid={!!invoiceErrors.description} onChange={(event) => setInvoiceForm({ ...invoiceForm, description: event.target.value })} />
+            <Input value={invoiceForm.description} invalid={!!invoiceErrors.description} onChange={(event) => setInvoiceForm({ ...invoiceForm, description: event.target.value })} placeholder="Business plan · monthly" />
           </Field>
           <Field label="Due date" className="sm:col-span-2">
             <Input type="date" value={invoiceForm.dueAt} onChange={(event) => setInvoiceForm({ ...invoiceForm, dueAt: event.target.value })} />

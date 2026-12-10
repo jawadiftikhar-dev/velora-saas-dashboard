@@ -48,7 +48,7 @@ export function AppShell() {
       />
       <div className={`flex min-h-screen flex-col transition-[padding] duration-200 ${collapsed ? 'lg:pl-[72px]' : 'lg:pl-[264px]'}`}>
         <Topbar onMenu={() => setMobileOpen(true)} onSearch={() => setPaletteOpen(true)} />
-        <main id="main" className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main" className="app-canvas mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <Suspense fallback={<PageSkeleton />}>
             <div key={location.pathname} className="animate-slide-up">
               <Outlet />

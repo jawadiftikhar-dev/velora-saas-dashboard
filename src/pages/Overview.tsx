@@ -22,6 +22,7 @@ import {
   AreaChart,
   CartesianGrid,
   Line,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -34,7 +35,7 @@ import { AvatarGroup, Badge, Button, Card, CardHeader, Progress, StatusBadge } f
 import { Dropdown } from '@/components/ui/overlays';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { DateRangePicker, defaultDateRange, type DateRange } from '@/components/ui/DateRangePicker';
-import { ChartLegend, ChartTooltip, Donut, Sparkline, chartColors } from '@/components/ui/charts';
+import { ChartLegend, ChartStatStrip, ChartTooltip, Donut, Sparkline, chartColors } from '@/components/ui/charts';
 
 const trafficSources = [
   { name: 'Direct', value: 38, color: chartColors.brand },
@@ -96,18 +97,20 @@ function KpiCard({
 }) {
   const good = invert ? change <= 0 : change >= 0;
   return (
-    <Card className="p-4">
+    <Card className="group p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-pop">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</p>
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-fg/[0.04] text-muted">{icon}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-fg/[0.04]" style={{ color }}>{icon}</span>
       </div>
       <p className="mt-2 text-2xl font-semibold tracking-tight text-fg tabular-nums">{value}</p>
       <div className="mt-2 flex items-end justify-between gap-2">
-        <span className={cn('inline-flex items-center gap-1 text-[11px] font-medium', good ? 'text-positive' : 'text-negative')}>
-          {change >= 0 ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-          {percent(change)}
-          <span className="font-normal text-faint">vs start</span>
-        </span>
+        <div className="flex items-center gap-1.5">
+          <span className={cn('inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold', good ? 'bg-positive/10 text-positive' : 'bg-negative/10 text-negative')}>
+            {change >= 0 ? <TrendingUp className="h-2.5 w-2.5" /> : <TrendingDown className="h-2.5 w-2.5" />}
+            {percent(change)}
+          </span>
+          <span className="text-[9.5px] text-faint">vs start</span>
+        </div>
         <Sparkline data={data} color={color} className="h-9 w-24" />
       </div>
     </Card>
@@ -165,6 +168,11 @@ export default function Overview() {
     }),
     [filtered],
   );
+
+  const revenueTarget = useMemo(() => {
+    const average = points.reduce((sum, point) => sum + point.revenue, 0) / Math.max(points.length, 1);
+    return Math.round((average * 1.15) / 100) * 100;
+  }, [points]);
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -316,6 +324,7 @@ export default function Overview() {
                       ? [
                           { label: 'Revenue', color: chartColors.brand },
                           { label: 'Expenses', color: chartColors.amber },
+                          { label: 'Target', color: chartColors.slate },
                         ]
                       : revenueView === 'net'
                         ? [{ label: 'Net profit', color: chartColors.positive }]
@@ -325,7 +334,7 @@ export default function Overview() {
               </div>
               <div className="h-[240px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={points} margin={{ top: 4, right: 4, left: -14, bottom: 0 }}>
+                  <AreaChart data={points} margin={{ top: 10, right: 8, left: -14, bottom: 0 }}>
                     <defs>
                       <linearGradient id="overviewRevenueFill" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor={chartColors.brand} stopOpacity={0.28} />
@@ -340,37 +349,43 @@ export default function Overview() {
                         <stop offset="100%" stopColor={chartColors.amber} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={30} />
-                    <YAxis tickFormatter={(value) => currency(Number(value), true)} tickLine={false} axisLine={false} width={56} />
-                    <Tooltip content={<ChartTooltip valueFormatter={(value) => currency(value)} />} cursor={{ stroke: 'rgb(var(--line))' }} />
+                    <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="rgb(var(--line) / 0.55)" />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={30} tickMargin={10} />
+                    <YAxis tickFormatter={(value) => currency(Number(value), true)} tickLine={false} axisLine={false} width={56} tickCount={4} />
+                    <Tooltip content={<ChartTooltip valueFormatter={(value) => currency(value)} />} cursor={{ stroke: 'rgb(var(--line))', strokeDasharray: '4 4' }} />
+                    {revenueView === 'revenue' && (
+                      <ReferenceLine
+                        y={revenueTarget}
+                        stroke={chartColors.slate}
+                        strokeDasharray="4 4"
+                        strokeOpacity={0.6}
+                        ifOverflow="extendDomain"
+                        label={{ value: 'Target', position: 'insideTopRight', fill: 'rgb(var(--faint))', fontSize: 9 }}
+                      />
+                    )}
                     {revenueView === 'revenue' && (
                       <>
-                        <Area type="monotone" dataKey="revenue" name="Revenue" stroke={chartColors.brand} strokeWidth={2} fill="url(#overviewRevenueFill)" />
-                        <Line type="monotone" dataKey="expenses" name="Expenses" stroke={chartColors.amber} strokeWidth={1.5} dot={false} strokeDasharray="4 4" />
+                        <Area type="monotone" dataKey="revenue" name="Revenue" stroke={chartColors.brand} strokeWidth={2.25} fill="url(#overviewRevenueFill)" dot={false} activeDot={{ r: 3.5, strokeWidth: 2, stroke: 'rgb(var(--surface))' }} />
+                        <Line type="monotone" dataKey="expenses" name="Expenses" stroke={chartColors.amber} strokeWidth={1.5} dot={false} activeDot={false} strokeDasharray="4 4" />
                       </>
                     )}
                     {revenueView === 'expenses' && (
-                      <Area type="monotone" dataKey="expenses" name="Expenses" stroke={chartColors.amber} strokeWidth={2} fill="url(#overviewExpenseFill)" />
+                      <Area type="monotone" dataKey="expenses" name="Expenses" stroke={chartColors.amber} strokeWidth={2.25} fill="url(#overviewExpenseFill)" dot={false} activeDot={{ r: 3.5, strokeWidth: 2, stroke: 'rgb(var(--surface))' }} />
                     )}
                     {revenueView === 'net' && (
-                      <Area type="monotone" dataKey="net" name="Net profit" stroke={chartColors.positive} strokeWidth={2} fill="url(#overviewNetFill)" />
+                      <Area type="monotone" dataKey="net" name="Net profit" stroke={chartColors.positive} strokeWidth={2.25} fill="url(#overviewNetFill)" dot={false} activeDot={{ r: 3.5, strokeWidth: 2, stroke: 'rgb(var(--surface))' }} />
                     )}
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-4 grid grid-cols-3 divide-x divide-line rounded-lg border border-line bg-bg/50 py-2.5 text-center">
-                {[
-                  { label: 'MRR', value: currency(48_200) },
-                  { label: 'ARR', value: currency(578_400, true) },
-                  { label: 'Growth', value: '+18.4%' },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p className="text-[10px] uppercase tracking-wide text-faint">{stat.label}</p>
-                    <p className="mt-0.5 text-[13px] font-semibold text-fg">{stat.value}</p>
-                  </div>
-                ))}
-              </div>
+              <ChartStatStrip
+                className="mt-4"
+                items={[
+                  { label: 'MRR', value: currency(48_200), hint: '+2.1%', tone: 'positive' },
+                  { label: 'ARR', value: currency(578_400, true), hint: 'run rate' },
+                  { label: 'Growth', value: '+18.4%', hint: 'YoY', tone: 'positive' },
+                ]}
+              />
             </div>
           </Card>
         )}
@@ -470,9 +485,12 @@ export default function Overview() {
               <div className="mt-4 space-y-2">
                 {trafficSources.map((source) => (
                   <div key={source.name} className="flex items-center gap-2 text-[11px]">
-                    <span className="h-2 w-2 rounded-[3px]" style={{ backgroundColor: source.color }} />
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: source.color, boxShadow: `0 0 0 3px ${source.color}1f` }} />
                     <span className="flex-1 text-muted">{source.name}</span>
-                    <span className="font-medium tabular-nums text-fg">{source.value}%</span>
+                    <span className="h-1 w-14 overflow-hidden rounded-full bg-fg/[0.06]">
+                      <span className="block h-full rounded-full transition-all duration-500" style={{ width: `${source.value}%`, backgroundColor: source.color }} />
+                    </span>
+                    <span className="w-7 text-right font-medium tabular-nums text-fg">{source.value}%</span>
                   </div>
                 ))}
               </div>
@@ -501,7 +519,7 @@ export default function Overview() {
                     </span>
                   </div>
                   <div className="mt-1.5 flex items-center gap-2">
-                    <Progress value={metric.value} className="flex-1" />
+                    <Progress value={metric.value} color={metric.value >= 75 ? '#10b981' : metric.value >= 50 ? undefined : '#f59e0b'} className="flex-1" label={metric.label} />
                     <span className="w-8 text-right text-[11px] font-semibold tabular-nums text-fg">{metric.value}%</span>
                   </div>
                   <p className="mt-1 text-[10px] text-faint">{metric.target}</p>

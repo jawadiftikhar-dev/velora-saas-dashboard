@@ -28,7 +28,7 @@ import { cn, exportCsv, number, percent } from '@/lib/utils';
 import { Badge, Button, Card, CardHeader, Progress, Select, Switch } from '@/components/ui/primitives';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { DateRangePicker, defaultDateRange, type DateRange } from '@/components/ui/DateRangePicker';
-import { ChartLegend, ChartTooltip, Donut, Sparkline, chartColors } from '@/components/ui/charts';
+import { ChartLegend, ChartStatStrip, ChartTooltip, Donut, Sparkline, chartColors } from '@/components/ui/charts';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 
 interface PageRow {
@@ -256,6 +256,12 @@ export default function Analytics() {
   }));
 
   const metricLabel = metric === 'visitors' ? 'Visitors' : metric === 'sessions' ? 'Sessions' : 'Sign-ups';
+  const chartValues = chartData.map((entry) => entry.current);
+  const chartStats = {
+    total: chartValues.reduce((sum, value) => sum + value, 0),
+    average: Math.round(chartValues.reduce((sum, value) => sum + value, 0) / Math.max(chartValues.length, 1)),
+    peak: Math.max(...chartValues, 0),
+  };
 
   const refresh = () => {
     setRefreshing(true);
@@ -370,24 +376,32 @@ export default function Analytics() {
                 <Switch checked={compare} onChange={setCompare} label="Compare with previous period" />
               </label>
             </div>
-            <div className="h-[260px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData} margin={{ top: 4, right: 4, left: -16, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="analyticsCurrentFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={chartColors.brand} stopOpacity={0.3} />
-                      <stop offset="100%" stopColor={chartColors.brand} stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={30} />
-                  <YAxis tickFormatter={(value) => number(Number(value), true)} tickLine={false} axisLine={false} width={52} />
-                  <Tooltip content={<ChartTooltip valueFormatter={(value) => number(value)} />} cursor={{ stroke: 'rgb(var(--line))' }} />
-                  <Area type="monotone" dataKey="current" name={metricLabel} stroke={chartColors.brand} strokeWidth={2} fill="url(#analyticsCurrentFill)" />
-                  {compare && <Line type="monotone" dataKey="previous" name="Previous period" stroke={chartColors.slate} strokeWidth={1.5} strokeDasharray="4 4" dot={false} />}
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
+              <div className="h-[260px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={chartData} margin={{ top: 10, right: 8, left: -16, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="analyticsCurrentFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor={chartColors.brand} stopOpacity={0.32} />
+                        <stop offset="100%" stopColor={chartColors.brand} stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="rgb(var(--line) / 0.55)" />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={30} tickMargin={10} />
+                    <YAxis tickFormatter={(value) => number(Number(value), true)} tickLine={false} axisLine={false} width={52} tickCount={4} />
+                    <Tooltip content={<ChartTooltip valueFormatter={(value) => number(value)} />} cursor={{ stroke: 'rgb(var(--line))', strokeDasharray: '4 4' }} />
+                    <Area type="monotone" dataKey="current" name={metricLabel} stroke={chartColors.brand} strokeWidth={2.25} fill="url(#analyticsCurrentFill)" dot={false} activeDot={{ r: 3.5, strokeWidth: 2, stroke: 'rgb(var(--surface))' }} />
+                    {compare && <Line type="monotone" dataKey="previous" name="Previous period" stroke={chartColors.slate} strokeWidth={1.5} strokeDasharray="4 4" dot={false} activeDot={false} />}
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+              <ChartStatStrip
+                className="mt-3"
+                items={[
+                  { label: 'Total', value: number(chartStats.total, true) },
+                  { label: 'Avg / point', value: number(chartStats.average, true) },
+                  { label: 'Peak', value: number(chartStats.peak, true), tone: 'positive' },
+                ]}
+              />
           </div>
         </Card>
 
@@ -400,9 +414,12 @@ export default function Analytics() {
             <div className="mt-3 space-y-2.5">
               {devices.map((entry) => (
                 <div key={entry.name} className="flex items-center gap-2 text-[11px]">
-                  <span className="h-2 w-2 rounded-[3px]" style={{ backgroundColor: entry.color }} />
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: entry.color, boxShadow: `0 0 0 3px ${entry.color}1f` }} />
                   <span className="flex-1 text-muted">{entry.name}</span>
-                  <span className="font-medium tabular-nums text-fg">{entry.value}%</span>
+                  <span className="h-1 w-12 overflow-hidden rounded-full bg-fg/[0.06]">
+                    <span className="block h-full rounded-full" style={{ width: `${entry.value}%`, backgroundColor: entry.color }} />
+                  </span>
+                  <span className="w-7 text-right font-medium tabular-nums text-fg">{entry.value}%</span>
                 </div>
               ))}
             </div>
@@ -440,8 +457,10 @@ export default function Analytics() {
                   {cohort.values.map((value, index) => (
                     <div
                       key={index}
+                      role="img"
+                      aria-label={`${cohort.month} cohort, week ${index}: ${value}% retained`}
                       title={`${cohort.month} cohort · week ${index}: ${value}% retained`}
-                      className="flex h-8 items-center justify-center rounded-[4px] text-[10px] font-semibold tabular-nums transition-transform hover:scale-[1.03]"
+                      className="flex h-8 cursor-default items-center justify-center rounded-[4px] text-[10px] font-semibold tabular-nums transition-transform hover:scale-[1.04]"
                       style={{
                         backgroundColor: `rgb(var(--brand) / ${(value / 100) * 0.55 + 0.05})`,
                         color: 'rgb(var(--fg))',
@@ -454,7 +473,11 @@ export default function Analytics() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-[10px] text-faint">Darker cells indicate a higher share of the cohort returning that week.</p>
+            <div className="mt-3 flex items-center justify-between gap-3 text-[9px] text-faint">
+              <span>Low</span>
+              <span className="h-1.5 max-w-[180px] flex-1 rounded-full" style={{ background: 'linear-gradient(to right, rgb(var(--brand) / 0.08), rgb(var(--brand) / 0.6))' }} />
+              <span>High retention</span>
+            </div>
           </div>
         </Card>
 
@@ -465,18 +488,26 @@ export default function Analytics() {
               const width = (stage.value / funnelStages[0].value) * 100;
               const stepRate = index === 0 ? 100 : (stage.value / funnelStages[index - 1].value) * 100;
               return (
-                <div key={stage.label}>
+                <div key={stage.label} className="group">
                   <div className="mb-1 flex items-center justify-between text-[11px]">
                     <span className="font-medium text-fg">{stage.label}</span>
-                    <span className="tabular-nums text-muted">{number(stage.value)}</span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="tabular-nums text-muted">{number(stage.value)}</span>
+                      {index > 0 && (
+                        <span className="rounded-full bg-fg/[0.05] px-1.5 py-0.5 text-[8.5px] font-semibold text-muted">
+                          {stepRate.toFixed(1)}%
+                        </span>
+                      )}
+                    </span>
                   </div>
-                  <div className="h-6 w-full overflow-hidden rounded-md bg-fg/[0.04]">
+                  <div className="h-6 w-full overflow-hidden rounded-lg bg-fg/[0.04]">
                     <div
-                      className="flex h-full items-center justify-end rounded-md pr-1.5 text-[9px] font-semibold text-white transition-all duration-500"
-                      style={{ width: `${Math.max(width, 12)}%`, backgroundColor: `rgb(var(--brand) / ${1 - index * 0.15})` }}
-                    >
-                      {index > 0 && `${stepRate.toFixed(1)}%`}
-                    </div>
+                      className="h-full rounded-lg transition-all duration-500 group-hover:brightness-110"
+                      style={{
+                        width: `${Math.max(width, 10)}%`,
+                        background: `linear-gradient(90deg, rgb(var(--brand) / ${0.9 - index * 0.12}), rgb(var(--brand) / ${0.5 - index * 0.06}))`,
+                      }}
+                    />
                   </div>
                 </div>
               );
@@ -497,11 +528,11 @@ export default function Analytics() {
           <div className="p-4">
             <div className="h-[260px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={channels} layout="vertical" margin={{ top: 0, right: 12, left: 0, bottom: 0 }}>
+                <BarChart data={channels} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
                   <XAxis type="number" hide />
                   <YAxis type="category" dataKey="name" width={88} tickLine={false} axisLine={false} tick={{ fontSize: 10 }} />
                   <Tooltip content={<ChartTooltip valueFormatter={(value) => number(value)} />} cursor={{ fill: 'rgb(var(--fg) / 0.03)' }} />
-                  <Bar dataKey="sessions" name="Sessions" radius={[0, 5, 5, 0]} barSize={14}>
+                  <Bar dataKey="sessions" name="Sessions" radius={[0, 6, 6, 0]} barSize={16} background={{ fill: 'rgb(var(--fg) / 0.035)' }}>
                     {channels.map((entry) => (
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
@@ -516,7 +547,7 @@ export default function Analytics() {
                     <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: channel.color }} />
                     {channel.name}
                   </span>
-                  <span className="font-medium text-fg">{channel.conversion}% conv.</span>
+                  <span className="font-medium text-fg">{channel.conversion}% <span className="font-normal text-faint">conv.</span></span>
                 </div>
               ))}
             </div>

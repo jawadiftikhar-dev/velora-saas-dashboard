@@ -68,7 +68,7 @@ export function WorkspaceSettings() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Workspace name" error={errors.name}>
-              <Input value={form.name} invalid={!!errors.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
+              <Input value={form.name} invalid={!!errors.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Velora" />
             </Field>
             <Field label="Workspace URL" error={errors.slug} hint="Lowercase letters, numbers and hyphens.">
               <div className="flex items-center rounded-lg border border-line bg-surface shadow-sm focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">

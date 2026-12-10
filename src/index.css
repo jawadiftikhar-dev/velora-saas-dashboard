@@ -88,6 +88,23 @@
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .app-canvas {
+    background-image: radial-gradient(1000px 380px at 50% -10%, rgb(var(--brand) / 0.06), transparent 70%);
+  }
+  .dark .app-canvas {
+    background-image: radial-gradient(1000px 380px at 50% -10%, rgb(var(--brand) / 0.11), transparent 70%);
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.45;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.55;
+  }
   .grid-pattern {
     background-image:
       linear-gradient(rgb(var(--line) / 0.45) 1px, transparent 1px),

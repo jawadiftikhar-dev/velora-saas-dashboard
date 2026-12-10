@@ -19,7 +19,7 @@ import { cn, exportCsv, formatDate, uid } from '@/lib/utils';
 import { Avatar, Badge, Button, Card, CardHeader, Field, Input, Select, StatusBadge } from '@/components/ui/primitives';
 import { ConfirmDialog, Modal } from '@/components/ui/overlays';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { ChartTooltip, chartColors } from '@/components/ui/charts';
+import { ChartLegend, ChartStatStrip, ChartTooltip, chartColors } from '@/components/ui/charts';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 
 const runHistory = [
@@ -232,18 +232,49 @@ export default function Reports() {
             action={<Badge variant="success" dot>+24% runs</Badge>}
           />
           <div className="p-4">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <ChartLegend
+                items={[
+                  { label: 'Runs', color: chartColors.brand },
+                  { label: 'Exports', color: chartColors.sky },
+                ]}
+              />
+              <span className="text-[9.5px] text-faint">Last 7 weeks</span>
+            </div>
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={runHistory} margin={{ top: 4, right: 4, left: -20, bottom: 0 }} barGap={4}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="week" tickLine={false} axisLine={false} />
-                  <YAxis tickLine={false} axisLine={false} width={44} />
+                <BarChart data={runHistory} margin={{ top: 8, right: 8, left: -20, bottom: 0 }} barGap={4}>
+                  <defs>
+                    <linearGradient id="reportsRunsFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={chartColors.brand} stopOpacity={0.95} />
+                      <stop offset="100%" stopColor={chartColors.brand} stopOpacity={0.55} />
+                    </linearGradient>
+                    <linearGradient id="reportsExportsFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={chartColors.sky} stopOpacity={0.9} />
+                      <stop offset="100%" stopColor={chartColors.sky} stopOpacity={0.45} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="rgb(var(--line) / 0.55)" />
+                  <XAxis dataKey="week" tickLine={false} axisLine={false} tickMargin={8} />
+                  <YAxis tickLine={false} axisLine={false} width={44} tickCount={4} />
                   <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgb(var(--fg) / 0.03)' }} />
-                  <Bar dataKey="runs" name="Runs" fill={chartColors.brand} radius={[4, 4, 0, 0]} barSize={14} />
-                  <Bar dataKey="exports" name="Exports" fill={chartColors.sky} radius={[4, 4, 0, 0]} barSize={14} />
+                  <Bar dataKey="runs" name="Runs" fill="url(#reportsRunsFill)" radius={[5, 5, 0, 0]} barSize={16} />
+                  <Bar dataKey="exports" name="Exports" fill="url(#reportsExportsFill)" radius={[5, 5, 0, 0]} barSize={16} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <ChartStatStrip
+              className="mt-3"
+              items={[
+                { label: 'Total runs', value: String(runHistory.reduce((sum, entry) => sum + entry.runs, 0)) },
+                { label: 'Exports', value: String(runHistory.reduce((sum, entry) => sum + entry.exports, 0)) },
+                {
+                  label: 'Export rate',
+                  value: `${Math.round((runHistory.reduce((sum, entry) => sum + entry.exports, 0) / runHistory.reduce((sum, entry) => sum + entry.runs, 0)) * 100)}%`,
+                  tone: 'positive',
+                },
+              ]}
+            />
           </div>
         </Card>
 

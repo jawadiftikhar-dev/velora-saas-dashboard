@@ -201,10 +201,10 @@ export function SecuritySettings() {
               </div>
             </Field>
             <Field label="New password" error={passwordErrors.next}>
-              <Input type={showPassword ? 'text' : 'password'} value={password.next} invalid={!!passwordErrors.next} onChange={(event) => setPassword({ ...password, next: event.target.value })} autoComplete="new-password" />
+              <Input type={showPassword ? 'text' : 'password'} value={password.next} invalid={!!passwordErrors.next} onChange={(event) => setPassword({ ...password, next: event.target.value })} autoComplete="new-password" placeholder="At least 8 characters" />
             </Field>
             <Field label="Confirm new password" error={passwordErrors.confirm}>
-              <Input type={showPassword ? 'text' : 'password'} value={password.confirm} invalid={!!passwordErrors.confirm} onChange={(event) => setPassword({ ...password, confirm: event.target.value })} autoComplete="new-password" />
+              <Input type={showPassword ? 'text' : 'password'} value={password.confirm} invalid={!!passwordErrors.confirm} onChange={(event) => setPassword({ ...password, confirm: event.target.value })} autoComplete="new-password" placeholder="Repeat new password" />
             </Field>
           </div>
           {password.next && (
